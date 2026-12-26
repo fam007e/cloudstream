@@ -229,7 +229,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-custom-decoder/index.html">CustomDecoder</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fallbackFormat<span class="token operator">: </span><span data-unresolved-link="androidx.media3.common/Format///PointingToDeclaration/">Format</span><span class="token operator">?</span></span></span><span class="token punctuation">)</span> : <span data-unresolved-link="androidx.media3.extractor.text/SubtitleParser///PointingToDeclaration/">SubtitleParser</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-custom-decoder/index.html">CustomDecoder</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fallbackFormat<span class="token operator">: </span><span data-unresolved-link="androidx.media3.common/Format///PointingToDeclaration/">Format</span><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">assSupport<span class="token operator">: </span><a href="-libass-subtitle-support/index.html">LibassSubtitleSupport</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <span data-unresolved-link="androidx.media3.extractor.text/SubtitleParser///PointingToDeclaration/">SubtitleParser</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -274,7 +274,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-custom-subtitle-decoder-factory/index.html">CustomSubtitleDecoderFactory</a> : <span data-unresolved-link="androidx.media3.exoplayer.text/SubtitleDecoderFactory///PointingToDeclaration/">SubtitleDecoderFactory</span></div><div class="brief "><p class="paragraph">See https://github.com/google/ExoPlayer/blob/release-v2/library/core/src/main/java/com/google/android/exoplayer2/text/SubtitleDecoderFactory.java</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-custom-subtitle-decoder-factory/index.html">CustomSubtitleDecoderFactory</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">assSupport<span class="token operator">: </span><a href="-libass-subtitle-support/index.html">LibassSubtitleSupport</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <span data-unresolved-link="androidx.media3.exoplayer.text/SubtitleDecoderFactory///PointingToDeclaration/">SubtitleDecoderFactory</span></div><div class="brief "><p class="paragraph">See https://github.com/google/ExoPlayer/blob/release-v2/library/core/src/main/java/com/google/android/exoplayer2/text/SubtitleDecoderFactory.java</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -530,6 +530,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-i-preview-generator/index.html">IPreviewGenerator</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-726197492%2FClasslikes%2F-1280901913" anchor-label="LibassSubtitleSupport" id="-726197492%2FClasslikes%2F-1280901913" data-filterable-set=":app/prereleaseDebug"></a>
+          <div class="table-row table-row_content" data-filterable-current=":app/prereleaseDebug" data-filterable-set=":app/prereleaseDebug">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-libass-subtitle-support/index.html"><span>Libass</span><wbr><span>Subtitle</span><wbr><span><span>Support</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-726197492%2FClasslikes%2F-1280901913"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-libass-subtitle-support/index.html">LibassSubtitleSupport</a> : <span data-unresolved-link="androidx.media3.common/Player.Listener///PointingToDeclaration/">Player.Listener</span></div><div class="brief "><p class="paragraph">Renders ASS/SSA subtitles with libass (bindings from https://github.com/recloudstream/libass, see <span data-unresolved-link="com.lagradost.libass/LibassNative///PointingToDeclaration/">LibassNative</span>) in a view on top of the video, like mpv and VLC do. Other subtitle formats keep using the normal pipeline.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -860,21 +875,6 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-rounded-background-color-span/index.html">RoundedBackgroundColorSpan</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">backgroundColor<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">alignment<span class="token operator">: </span><span data-unresolved-link="android.text/Layout.Alignment///PointingToDeclaration/">Layout.Alignment</span><span class="token punctuation">, </span></span><span class="parameter ">padding<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">radius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span> : <span data-unresolved-link="android.text.style/LineBackgroundSpan///PointingToDeclaration/">LineBackgroundSpan</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="-2102074618%2FClasslikes%2F-1280901913" anchor-label="SSLTrustManager" id="-2102074618%2FClasslikes%2F-1280901913" data-filterable-set=":app/prereleaseDebug"></a>
-          <div class="table-row table-row_content" data-filterable-current=":app/prereleaseDebug" data-filterable-set=":app/prereleaseDebug">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="-s-s-l-trust-manager/index.html"><span>SSLTrust</span><wbr><span><span>Manager</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2102074618%2FClasslikes%2F-1280901913"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":app/prereleaseDebug"><div class="symbol monospace"><span class="token keyword">class </span><a href="-s-s-l-trust-manager/index.html">SSLTrustManager</a> : <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/net/ssl/X509TrustManager.html">X509TrustManager</a></div></div></div>
                 </div>
               </div>
             </div>
