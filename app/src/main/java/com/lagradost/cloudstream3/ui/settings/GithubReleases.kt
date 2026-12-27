@@ -4,9 +4,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream4.viewmodels.GithubFile
 import com.lagradost.cloudstream4.viewmodels.GithubRepository
+import com.lagradost.nicehttp.NiceResponse
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.io.FileNotFoundException
+import java.io.IOException
 
 object GithubReleases : GithubRepository {
     @Serializable
@@ -49,6 +51,19 @@ object GithubReleases : GithubRepository {
 
     private val defaultHeaders = mapOf("Accept" to "application/vnd.github.v3+json")
 
+    private fun NiceResponse.ensureSuccess(): NiceResponse {
+        if (!isSuccessful) {
+            val message = if (code == 403 && headers["x-ratelimit-remaining"] == "0") {
+                val reset = headers["x-ratelimit-reset"]?.let { " (resets at unix $it)" } ?: ""
+                "GitHub API rate limit exceeded (HTTP 403)$reset. Try again later or switch networks."
+            } else {
+                "GitHub API request failed (HTTP $code)."
+            }
+            throw IOException(message)
+        }
+        return this
+    }
+
     @Throws
     override suspend fun getSha(
         userName: String,
@@ -58,7 +73,7 @@ object GithubReleases : GithubRepository {
         return app.get(
             url = "https://api.github.com/repos/$userName/$repository/git/ref/tags/$tag",
             headers = defaultHeaders
-        ).parsed<GithubTag>().githubObject.sha
+        ).ensureSuccess().parsed<GithubTag>().githubObject.sha
     }
 
     @Throws
@@ -83,7 +98,7 @@ object GithubReleases : GithubRepository {
         val latestRelease = app.get(
             url = latestReleaseUrl,
             headers = defaultHeaders
-        ).parsed<GithubRelease>()
+        ).ensureSuccess().parsed<GithubRelease>()
 
         // Find the first correct asset, given that we might have other binaries we release in the same version
         val foundAsset = latestRelease.assets.firstOrNull { asset ->
