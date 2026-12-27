@@ -17,31 +17,31 @@ import com.mihon.presentation.settings.Preference
 import com.mihon.presentation.settings.SearchableSettings
 import kotlinx.collections.immutable.persistentListOf
 
+fun TvType.toStringRes() = when (this) {
+    TvType.TvSeries -> R.string.tv_series_singular
+    TvType.Anime -> R.string.anime_singular
+    TvType.OVA -> R.string.ova_singular
+    TvType.AnimeMovie -> R.string.movies_singular
+    TvType.Cartoon -> R.string.cartoons_singular
+    TvType.Documentary -> R.string.documentaries_singular
+    TvType.Movie -> R.string.movies_singular
+    TvType.Torrent -> R.string.torrent_singular
+    TvType.AsianDrama -> R.string.asian_drama_singular
+    TvType.Live -> R.string.live_singular
+    TvType.Others -> R.string.other_singular
+    TvType.NSFW -> R.string.nsfw_singular
+    TvType.Music -> R.string.music_singular
+    TvType.AudioBook -> R.string.audio_book_singular
+    TvType.CustomMedia -> R.string.custom_media_singular
+    TvType.Audio -> R.string.audio_singular
+    TvType.Podcast -> R.string.podcast_singular
+    TvType.Video -> R.string.video_singular
+}
+
 @Deprecated("This setting was merged into other places")
 object SettingsProvidersScreen : SearchableSettings {
     @Composable
     override fun getTitleRes(): String = stringResource(R.string.category_providers)
-
-    fun TvType.toStringRes() = when (this) {
-        TvType.TvSeries -> R.string.tv_series_singular
-        TvType.Anime -> R.string.anime_singular
-        TvType.OVA -> R.string.ova_singular
-        TvType.AnimeMovie -> R.string.movies_singular
-        TvType.Cartoon -> R.string.cartoons_singular
-        TvType.Documentary -> R.string.documentaries_singular
-        TvType.Movie -> R.string.movies_singular
-        TvType.Torrent -> R.string.torrent_singular
-        TvType.AsianDrama -> R.string.asian_drama_singular
-        TvType.Live -> R.string.live_singular
-        TvType.Others -> R.string.other_singular
-        TvType.NSFW -> R.string.nsfw_singular
-        TvType.Music -> R.string.music_singular
-        TvType.AudioBook -> R.string.audio_book_singular
-        TvType.CustomMedia -> R.string.custom_media_singular
-        TvType.Audio -> R.string.audio_singular
-        TvType.Podcast -> R.string.podcast_singular
-        TvType.Video -> R.string.video_singular
-    }
 
     @Composable
     override fun getPreferences(): List<Preference> {
