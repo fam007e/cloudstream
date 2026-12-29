@@ -146,7 +146,7 @@ object SettingsGeneralScreen : SearchableSettings {
                         it.ordinal.toString() to stringResource(it.toStringRes())
                     }
                         // Ok this looks strange af, but we do this to avoid double movie
-                        .toPersistentMap().remove(TvType.AnimeMovie.ordinal.toString()), onValueChanged = { diff ->
+                        .toPersistentMap().removing(TvType.AnimeMovie.ordinal.toString()), onValueChanged = { diff ->
                         if(diff.contains(TvType.Movie.ordinal.toString())) {
                             settings.provider.preferredMedia.set(diff + TvType.AnimeMovie.ordinal.toString())
                         } else {
