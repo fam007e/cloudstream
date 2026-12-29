@@ -73,3 +73,8 @@ jobs:
           app/build/outputs/apk/prerelease/release/*.apk \
           app/build/libs/app-sources.jar \
           app/build/classes.jar
+
+    - name: Trigger Aniyomi compat rebuild
+      env:
+        GH_TOKEN: ${{ secrets.COMPAT_DISPATCH_TOKEN }}
+      run: gh workflow run compat.yml -R fam007e/BDIX-ftp-server-CloudStream
