@@ -913,10 +913,21 @@ class CS3IPlayer : IPlayer {
                 it.key.equals("User-Agent", ignoreCase = true)
             }?.value ?: USER_AGENT
 
+            // Local TorrServer streams can pause longer than OkHttp's default 10s read timeout
+            // while waiting for the first piece from BitTorrent peers.
+            val isLocalStream = link.url.startsWith("http://127.0.0.1:")
+            val baseClient = if (isLocalStream) {
+                app.baseClient.newBuilder()
+                    .readTimeout(2, java.util.concurrent.TimeUnit.MINUTES)
+                    .build()
+            } else {
+                app.baseClient
+            }
+
             val source = if (interceptor == null) {
                 if (engine == null) {
                     Log.d(TAG, "Using DefaultHttpDataSource for $link")
-                    OkHttpDataSource.Factory(app.baseClient).setUserAgent(userAgent)
+                    OkHttpDataSource.Factory(baseClient).setUserAgent(userAgent)
                 } else {
                     Log.d(TAG, "Using CronetDataSource for $link")
                     CronetDataSource.Factory(engine, Executors.newSingleThreadExecutor())
@@ -928,7 +939,7 @@ class CS3IPlayer : IPlayer {
                 }
             } else {
                 Log.d(TAG, "Using OkHttpDataSource for $link")
-                val client = app.baseClient.newBuilder()
+                val client = baseClient.newBuilder()
                     .addInterceptor(interceptor)
                     .build()
                 OkHttpDataSource.Factory(client).setUserAgent(userAgent)
