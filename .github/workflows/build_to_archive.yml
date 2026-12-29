@@ -50,11 +50,16 @@ jobs:
         ANILIST_KEY: ${{ secrets.ANILIST_KEY }}
 
     - name: Archive to GitHub Releases
-      uses: marvinpinto/action-automatic-releases@latest
-      with:
-        repo_token: "${{ secrets.GITHUB_TOKEN }}"
-        automatic_release_tag: "build-${{ steps.vars.outputs.sha_short }}"
-        prerelease: true
-        title: "Archive Build: ${{ steps.vars.outputs.sha_short }} (Run #${{ github.run_number }})"
-        files: |
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        tag="build-${{ steps.vars.outputs.sha_short }}"
+        git tag -f "$tag" HEAD
+        git push -f origin "refs/tags/$tag"
+        gh release delete "$tag" --yes || true
+        gh release create "$tag" \
+          --prerelease \
+          --latest=false \
+          --title "Archive Build: ${{ steps.vars.outputs.sha_short }} (Run #${{ github.run_number }})" \
+          --generate-notes \
           app/build/outputs/apk/prerelease/release/*.apk

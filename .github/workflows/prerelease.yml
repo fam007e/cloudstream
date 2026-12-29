@@ -59,13 +59,17 @@ jobs:
         ANILIST_KEY: ${{ secrets.ANILIST_KEY }}
 
     - name: Create pre-release
-      uses: marvinpinto/action-automatic-releases@latest
-      with:
-        repo_token: "${{ secrets.GITHUB_TOKEN }}"
-        automatic_release_tag: "pre-release"
-        prerelease: true
-        title: "Pre-release Build"
-        files: |
-          app/build/outputs/apk/prerelease/release/*.apk
-          app/build/libs/app-sources.jar
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        git tag -f pre-release HEAD
+        git push -f origin refs/tags/pre-release
+        gh release delete pre-release --yes || true
+        gh release create pre-release \
+          --prerelease \
+          --latest=false \
+          --title "Pre-release Build" \
+          --generate-notes \
+          app/build/outputs/apk/prerelease/release/*.apk \
+          app/build/libs/app-sources.jar \
           app/build/classes.jar
